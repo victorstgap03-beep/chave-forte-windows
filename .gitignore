@@ -1,0 +1,29 @@
+# Compilação e pacotes locais
+/bin/
+/obj/
+/artifacts/
+/dist/
+**/bin/
+**/obj/
+*.exe
+*.pdb
+*.zip
+*.log
+TestResults/
+
+# Preferências do computador
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Configuração local e certificados de assinatura
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.snk
