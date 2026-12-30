@@ -26,6 +26,7 @@ namespace ChaveForte
         readonly Profile p;
         readonly int initial;
         public readonly BigInteger Total;
+        public readonly int DisplayBits;
 
         public Generator(Profile settings)
         {
@@ -65,6 +66,18 @@ namespace ChaveForte
             if (required > p.Length) throw new RuleError("Os mínimos somam " + required + ". Aumente o tamanho ou reduza os mínimos.");
             Total = Count(p.Length, initial, 0);
             if (Total < 2) throw new RuleError("As regras deixam menos de duas combinações. Revise o tamanho e as repetições.");
+            DisplayBits = Bits(Total);
+            if (p.Mode == "zoom")
+            {
+                // Para exibir só um limite inferior, conte um subconjunto que
+                // certamente passa no filtro. Retirar cada terceira letra e cada
+                // terceiro dígito impede trincas consecutivas em ambas as direções.
+                Profile subset = p.Clone();
+                subset.Mode = "normal";
+                subset.Quota = "111-";
+                subset.Exclude += "CFILORUXcfilorux258";
+                DisplayBits = Bits(new Generator(subset).Total);
+            }
         }
 
         static int Advance(int state, int g)
@@ -86,6 +99,8 @@ namespace ChaveForte
                 if (value == 1) groups++;
             }
             if (p.Mode == "paypal" && (state & (7 << 6 | 7 << 9)) == 0) return false;
+            // Para a Nintendo, A–Z e a–z contam juntas como letras.
+            if (p.Mode == "nintendo" && (state & 7) != 0 && (state & 56) != 0) groups--;
             return groups >= p.Types;
         }
 
@@ -176,6 +191,7 @@ namespace ChaveForte
                 int n = text.Length / 2;
                 return !HasSequence(text) && text.Substring(0, n) != text.Substring(n);
             }
+            if (mode == "zoom") return !HasSequence(text.ToUpperInvariant());
             if (mode != "caixa") return true;
             int[] seen = new int[128];
             string letters = "", digits = "";

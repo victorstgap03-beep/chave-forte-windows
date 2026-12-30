@@ -357,11 +357,6 @@ namespace ChaveForte
                 : "Ajustes a partir de " + settings.Label + ". Confira os mínimos. Filtros e condições exclusivos do serviço deixam de valer.";
             changing = true;
             search.Clear();
-            FilterAfterChange();
-        }
-
-        void FilterAfterChange()
-        {
             Filter();
             Select("custom");
         }
@@ -380,7 +375,7 @@ namespace ChaveForte
             {
                 bool allowed = quota[i] != '-';
                 string desc = !allowed ? "Fora do perfil" :
-                    (quota[i] == '0' ? "Permitido" : "Mínimo de " + quota[i]);
+                    (quota[i] == '0' ? "Opcional" : "Mínimo de " + quota[i]);
                 Get<TextBlock>("ClassHint" + i).Text = desc;
                 Get<Border>("ClassCard" + i).Background = Paint(allowed ? "#EBF6F3" : "#F1F3F4");
                 Get<TextBlock>("ClassName" + i).Foreground = Paint(allowed ? "#0E493F" : "#607078");
@@ -397,7 +392,9 @@ namespace ChaveForte
             summary.Text = "Símbolos do perfil   " + accepted;
             var info = new StringBuilder();
             info.Append("Classes permitidas — ").Append(String.Join(", ", text.ToArray())).Append(".");
-            if (current.Types > 0) info.Append(" Use pelo menos ").Append(current.Types).Append(" classe(s).");
+            if (current.Mode == "nintendo") info.Append(" Use dois ou mais grupos entre letras, números e pontuação.");
+            else if (current.Types > 0) info.Append(" Use pelo menos ").Append(current.Types).Append(current.Types == 1 ? " classe." : " classes.");
+            if (current.Mode == "zoom") info.Append(" O filtro evita trincas como abc ou 321. Os bits indicam um limite inferior.");
             if (current.Mode == "paypal") info.Append(" É obrigatório um número ou símbolo.");
             if (current.First) info.Append(" O primeiro caractere será uma letra.");
             if (current.Run == 1) info.Append(" Sem caracteres iguais lado a lado.");
@@ -498,6 +495,7 @@ namespace ChaveForte
             Get<TextBlock>("SecretCaption").Text = "GERADOR DE SENHAS";
             Get<TextBlock>("CopyText").Text = "Copiar senha";
             strength.Text = "Sem senha";
+            strength.ToolTip = null;
             strength.Foreground = Paint("#B7D2D8");
             meter = 0;
             Meter();
@@ -543,17 +541,17 @@ namespace ChaveForte
                 return;
             }
             bool pin = current.Mode == "pin";
-            int bits = Generator.Bits(generator.Total);
+            int bits = generator.DisplayBits;
             string level = bits < 50 ? "Limitada" : bits < 80 ? "Moderada" : bits < 112 ? "Forte" : "Muito forte";
             string color = bits < 50 ? "#FFD39C" : bits < 80 ? "#FCE991" : "#78EFCA";
             if (current.Filtered)
             {
-                level = "Limitada";
                 strength.Text = pin ? "Proteção limitada  ·  PIN numérico" : "Proteção limitada  ·  formato curto";
             }
-            else strength.Text = level + "  ·  " + bits + " bits";
+            else strength.Text = level + "  ·  " + (current.Mode == "zoom" ? "≥ " : "") + bits + " bits";
             strength.Foreground = Paint(color);
             strength.ToolTip = current.Filtered ? "O filtro adicional reduz o conjunto de combinações."
+                : current.Mode == "zoom" ? "Limite inferior calculado sobre um subconjunto sem trincas em sequência."
                 : "Bits calculados sobre as combinações possíveis, arredondados para baixo. A classificação é uma referência do app.";
             meter = Math.Min(1.0, bits / 128.0);
             Get<Border>("StrengthBar").Background = strength.Foreground;
@@ -609,7 +607,7 @@ namespace ChaveForte
             }
             clearSoon = false;
             copied.Restart();
-            Get<TextBlock>("CopyText").Text = "Copiada";
+            Get<TextBlock>("CopyText").Text = current.Mode == "pin" ? "Copiado" : "Copiada";
             copyStatus.Text = "Cópia feita. Limpeza em 30 s.";
         }
 

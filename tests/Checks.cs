@@ -45,6 +45,7 @@ namespace ChaveForte
                 if (counts[i] > 0) groups++;
                 if (quota[i] != '-' && counts[i] < quota[i] - '0') return false;
             }
+            if (p.Mode == "nintendo" && counts[0] > 0 && counts[1] > 0) groups--;
             if (groups < p.Types) return false;
             if (p.Mode == "paypal" && counts[2] + counts[3] == 0) return false;
             return true;
@@ -81,7 +82,7 @@ namespace ChaveForte
                 p.Length = p.Min - 1; Reject(p);
                 p.Length = p.Max + 1; Reject(p);
             }
-            Check(ids.Count == 20, "Catálogo incompleto.");
+            Check(ids.Count == 24, "Catálogo incompleto.");
         }
 
         // Enumera as 256 cadeias de quatro caracteres do alfabeto A a 0 !.
@@ -95,7 +96,7 @@ namespace ChaveForte
             foreach (int run in new int[] { 0, 1, 2 })
             foreach (bool first in new bool[] { true, false })
             foreach (int types in new int[] { 0, 2, 3, 4 })
-            foreach (string mode in new string[] { "normal", "paypal" })
+            foreach (string mode in new string[] { "normal", "paypal", "nintendo" })
             {
                 Profile p = Profile.ById("custom");
                 p.Quota = quota; p.Symbols = "!!"; p.Exclude = ban; p.Length = 4;
@@ -154,6 +155,13 @@ namespace ChaveForte
             Check(!Generator.PassesFilter("caixa", "a1d2h3") && !Generator.PassesFilter("caixa", "a1b8c4"), "Sequência intercalada.");
             Check(!Generator.PassesFilter("caixa", "a3Ar5a"), "Limite de repetição sem diferenciar caixa.");
             Check(Generator.PassesFilter("caixa", "G8yX3A"), "Filtro excessivo.");
+            Check(!Generator.PassesFilter("zoom", "xYZW9vcR") && !Generator.PassesFilter("zoom", "Wb7321xc"), "Sequência Zoom.");
+            Check(Generator.PassesFilter("zoom", "YrA8p4Bv"), "Filtro Zoom excessivo.");
+            Profile nintendo = Profile.ById("nintendo");
+            nintendo.Length = 8;
+            Check(!Valid(nintendo, "AbCdEfGh") && Valid(nintendo, "AbCdEfG1"), "Grupos Nintendo.");
+            var zoom = new Generator(Profile.ById("zoom"));
+            Check(zoom.DisplayBits >= 112 && zoom.DisplayBits < Generator.Bits(zoom.Total), "Limite inferior Zoom.");
             using (var seq = new BytesForTest(255, 1))
                 Check(Generator.Draw(seq, 3) == 1 && seq.Calls == 2, "Falha na amostragem por rejeição.");
             using (var seq = new BytesForTest(255))

@@ -1,6 +1,6 @@
 # Chave Forte
 
-Gerador de senhas para Windows 10 e 11, em português. Escolha um dos **20 perfis** nas seis categorias ou adapte as regras ao formulário que está usando. O app gera a senha no computador, sem cadastro, histórico ou consulta a serviços externos.
+Gerador de senhas para Windows 10 e 11, em português. Escolha um dos **24 perfis** nas sete categorias ou adapte as regras ao formulário que está usando. O app gera a senha no computador, sem cadastro, histórico ou consulta a serviços externos.
 
 **[Baixar o projeto em ZIP](https://github.com/victorstgap03-beep/chave-forte-windows/archive/refs/heads/main.zip)** · [Gerar o executável no GitHub](https://github.com/victorstgap03-beep/chave-forte-windows/actions/workflows/windows.yml) · [Regras e fontes](docs/Perfis.md)
 
@@ -27,7 +27,8 @@ O perfil **Recomendada** começa com 24 caracteres aleatórios. Alterar uma regr
 | Uso diário | Senha recomendada, regras personalizadas ou caracteres fáceis de distinguir. |
 | PIN numérico | Campos restritos a 4, 6 ou 8 dígitos, incluindo os formatos de acesso do Itaú e do BB. |
 | Sem símbolos | Formulários que aceitam apenas letras e números, incluindo acesso CAIXA. |
-| Sites e serviços | Netflix, GitHub, PayPal, Conta Apple e gov.br. |
+| Sites e serviços | Google, Netflix, GitHub, PayPal, Conta Apple, gov.br e Zoom. |
+| Jogos | Conta Nintendo e Conta EA. |
 | Empresas e nuvem | Microsoft Entra ID, AWS IAM e senhas principais do Amazon RDS. |
 | Regras especiais | Início com letra, dois caracteres de cada tipo ou senha longa. |
 
