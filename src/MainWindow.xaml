@@ -1,0 +1,392 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Chave Forte  •  Gerador de senhas" WindowStartupLocation="CenterScreen"
+        Width="1040" Height="772" MinWidth="760" MinHeight="500"
+        FontFamily="Segoe UI" FontSize="14" Foreground="#182E39" Background="#F4F7F8"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        Language="pt-BR">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#132E3B"/>
+    <SolidColorBrush x:Key="Muted" Color="#526873"/>
+    <SolidColorBrush x:Key="Teal" Color="#006D61"/>
+    <SolidColorBrush x:Key="Line" Color="#D6E1E5"/>
+    <Style TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Overline" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{StaticResource Teal}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="PanelCard" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="#DFE7EA"/>
+      <Setter Property="CornerRadius" Value="15"/>
+      <Setter Property="Padding" Value="20,16"/>
+      <Setter Property="Margin" Value="0,12,0,0"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Padding" Value="13,6"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="8"
+                      BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+                <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" RecognizesAccessKey="True"/>
+              </Border>
+              <Border x:Name="Hover" IsHitTestVisible="False" CornerRadius="8"/>
+              <Border x:Name="FocusRing" IsHitTestVisible="False" CornerRadius="9" Margin="-2"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Hover" Property="Background" Value="#140E796D"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Hover" Property="Background" Value="#28013D3A"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="FocusRing" Property="BorderBrush" Value="#168DEC"/>
+                <Setter TargetName="FocusRing" Property="BorderThickness" Value="2"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Box" Property="Opacity" Value=".5"/>
+                <Setter Property="Cursor" Value="Arrow"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="OnDark" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#254450"/>
+      <Setter Property="Foreground" Value="#F3FCFD"/>
+      <Setter Property="BorderBrush" Value="#486673"/>
+    </Style>
+    <Style x:Key="MainButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#69E6C2"/>
+      <Setter Property="BorderBrush" Value="#69E6C2"/>
+      <Setter Property="Foreground" Value="#0B332E"/>
+      <Setter Property="MinHeight" Value="42"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="BorderBrush" Value="#B0C4CB"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Padding" Value="6,4"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Edit" Background="{TemplateBinding Background}" CornerRadius="7"
+                    BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"
+                            Margin="{TemplateBinding Padding}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="Edit" Property="BorderBrush" Value="#00766E"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="7,3"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="5,1"/>
+      <Setter Property="MinHeight" Value="30"/>
+    </Style>
+    <Style x:Key="NavItem" TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Margin" Value="0,1"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Foreground" Value="#314B58"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Item" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Item" Property="Background" Value="#F1F6F7"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Item" Property="Background" Value="#DDF5EF"/>
+                <Setter Property="Foreground" Value="#006357"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Item" Property="BorderBrush" Value="{StaticResource Teal}"/>
+                <Setter TargetName="Item" Property="BorderThickness" Value="1"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="244"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="White" BorderBrush="#DCE7EA" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,18,12,14">
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal" Margin="5,0,0,20">
+            <Border Width="38" Height="38" Background="#006F61" CornerRadius="12">
+              <Viewbox Width="23" Height="25">
+                <Canvas Width="24" Height="26">
+                  <Path Data="M12 1 L22 5 V12 Q22 20 12 25 Q2 20 2 12 V5 Z" Fill="#8AF2D1"/>
+                  <Path Data="M12 6.5 A3.7 3.7 0 0 0 10.65 13.7 L9.7 18.5 L14.3 18.5 L13.35 13.7 A3.7 3.7 0 0 0 12 6.5 Z" Fill="#07554D"/>
+                </Canvas>
+              </Viewbox>
+            </Border>
+            <TextBlock Text="Chave Forte" FontSize="21" FontWeight="Bold" Margin="10,0,0,0"/>
+          </StackPanel>
+          <Grid Margin="2,0,2,10">
+            <TextBox x:Name="Search" Padding="30,5,28,5" MinHeight="37" MaxLength="60"
+                     AutomationProperties.Name="Buscar site ou perfil" ToolTip="Buscar site ou perfil (Ctrl+F)"/>
+            <Path Data="M7 1 A6 6 0 1 1 6.99 1 M11 11 L16 16" Stroke="#607D86" StrokeThickness="1.7"
+                  VerticalAlignment="Center" HorizontalAlignment="Left" Margin="9,0" IsHitTestVisible="False"/>
+            <TextBlock x:Name="SearchHint" Text="Buscar perfil" Margin="33,0" FontSize="13"
+                       Foreground="#607680" IsHitTestVisible="False"/>
+            <Button x:Name="ClearSearch" Content="×" FontSize="18" Background="Transparent"
+                    BorderThickness="0" HorizontalAlignment="Right" Padding="8,0" Visibility="Collapsed"
+                    AutomationProperties.Name="Limpar busca"/>
+          </Grid>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <Border Background="#E3EBED" Height="1" Margin="4,12,4,10"/>
+          <Button x:Name="Help" Content="Ajuda e privacidade" BorderThickness="0" FontSize="13"
+                  Foreground="#385563" Background="#F2F6F7"/>
+        </StackPanel>
+        <Grid>
+          <ListBox x:Name="Profiles" Background="Transparent" BorderThickness="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False"
+                   AutomationProperties.Name="Perfis por categoria"/>
+          <TextBlock x:Name="SearchEmpty" Margin="8,15" VerticalAlignment="Top" Visibility="Collapsed"
+                     Text="Nenhum perfil encontrado. Tente outra palavra." Style="{StaticResource Hint}"/>
+        </Grid>
+      </DockPanel>
+    </Border>
+    <ScrollViewer x:Name="ContentScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled" Focusable="False">
+      <Grid Margin="26,22,26,24" MaxWidth="870">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel LastChildFill="True">
+          <Border DockPanel.Dock="Right" Background="#DEF2EB" CornerRadius="12" Padding="10,5"
+                  VerticalAlignment="Center" ToolTip="A geração funciona sem acesso à internet.">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse Width="7" Height="7" Fill="#087E63" Margin="0,0,6,0"/>
+              <TextBlock Text="Offline" FontWeight="SemiBold" Foreground="#085C4C" FontSize="12"/>
+            </StackPanel>
+          </Border>
+          <StackPanel>
+            <TextBlock x:Name="Group" Style="{StaticResource Overline}" Text="USO DIÁRIO"/>
+            <TextBlock x:Name="Heading" Text="Recomendada" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DockPanel>
+        <StackPanel Grid.Row="1">
+          <TextBlock x:Name="Description" Style="{StaticResource Hint}" Margin="0,5,4,15" FontSize="14"/>
+          <Border CornerRadius="17" Padding="21,16,21,18">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#122D3C" Offset="0"/>
+                <GradientStop Color="#163E45" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+              <DockPanel>
+                <Button x:Name="Reveal" Content="Mostrar" Style="{StaticResource OnDark}" DockPanel.Dock="Right"
+                        MinHeight="30" FontSize="13" Padding="11,4" ToolTip="Mostrar por 15 segundos (Ctrl+M)"/>
+                <TextBlock x:Name="SecretCaption" Text="SENHA GERADA" Foreground="#B7D2D8"
+                           FontWeight="SemiBold" FontSize="12"/>
+              </DockPanel>
+              <TextBlock x:Name="Secret" Foreground="#F4FFFF" FontFamily="Consolas" FontSize="27"
+                         FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,9" MinHeight="35"
+                         AutomationProperties.Name="Senha oculta"/>
+              <DockPanel Margin="0,0,0,15">
+                <TextBlock x:Name="Strength" FontSize="13" FontWeight="SemiBold" Foreground="#77E8C8"
+                           DockPanel.Dock="Left" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                <Grid x:Name="Track" VerticalAlignment="Center" Height="5" MaxWidth="215" HorizontalAlignment="Stretch">
+                  <Border CornerRadius="3" Background="#40606A"/>
+                  <Border x:Name="StrengthBar" CornerRadius="3" Background="#77E8C8" HorizontalAlignment="Left"/>
+                </Grid>
+              </DockPanel>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="Generate" Style="{StaticResource OnDark}" ToolTip="Gerar com as regras ativas (Ctrl+G)">
+                  <StackPanel Orientation="Horizontal">
+                    <Path StrokeThickness="1.65" Stroke="#F5FEFF" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M2 7 A7 7 0 0 1 14 4 L16 6 M16 1 V6 H11 M16 11 A7 7 0 0 1 4 14 L2 12 M2 17 V12 H7"
+                          VerticalAlignment="Center" Margin="0,0,9,0"/>
+                    <TextBlock Text="Gerar outra"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="Copy" Grid.Column="2" Style="{StaticResource MainButton}" ToolTip="Copiar para colar no site (Ctrl+Shift+C)">
+                  <StackPanel Orientation="Horizontal">
+                    <Path StrokeThickness="1.65" Stroke="#0B332E" StrokeLineJoin="Round"
+                          Data="M6 6 H17 V18 H6 Z M12 3 V1 H1 V13 H3"
+                          VerticalAlignment="Center" Margin="0,0,9,0"/>
+                    <TextBlock x:Name="CopyText" Text="Copiar senha"/>
+                  </StackPanel>
+                </Button>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border x:Name="Notice" Background="#FFF0D2" CornerRadius="9" Padding="12,9" Margin="0,9,0,0" Visibility="Collapsed">
+            <TextBlock x:Name="NoticeText" TextWrapping="Wrap" Foreground="#784711" FontSize="13" FontWeight="SemiBold"/>
+          </Border>
+          <DockPanel Margin="1,8,0,0">
+            <Button x:Name="Erase" DockPanel.Dock="Right" Content="Limpar" FontSize="13"
+                    Padding="10,3" MinHeight="28" Margin="8,0,0,0" Background="Transparent"
+                    Foreground="{StaticResource Teal}" ToolTip="Descartar senha e tentar apagar a cópia do app (Ctrl+L)"/>
+            <TextBlock x:Name="CopyStatus" Text="A cópia expira em 30 s se ainda estiver na área de transferência."
+                       Style="{StaticResource Hint}"/>
+          </DockPanel>
+          <Border Style="{StaticResource PanelCard}">
+            <StackPanel>
+              <DockPanel Margin="0,0,0,10">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                  <Button x:Name="Minus" Content="−" Padding="10,2" FontSize="17" AutomationProperties.Name="Reduzir tamanho"/>
+                  <TextBox x:Name="Length" TextAlignment="Center" FontWeight="SemiBold" FontSize="16"
+                           Width="55" Margin="6,0" MaxLength="3" AutomationProperties.Name="Número de caracteres"/>
+                  <Button x:Name="Plus" Content="+" Padding="10,2" FontSize="17" AutomationProperties.Name="Aumentar tamanho"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="Tamanho" FontWeight="SemiBold" FontSize="16"/>
+                  <TextBlock x:Name="LengthHint" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                </StackPanel>
+              </DockPanel>
+              <Slider x:Name="LengthSlider" TickFrequency="1" Minimum="4" Maximum="256" Value="24"
+                      IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" LargeChange="4" SmallChange="1"
+                      VerticalAlignment="Center" Margin="0,2,0,11" AutomationProperties.Name="Tamanho da senha"/>
+              <Border Height="1" Background="#E1EBED" Margin="0,2,0,10"/>
+              <DockPanel Margin="0,0,0,11">
+                <Button x:Name="Customize" DockPanel.Dock="Right" Foreground="{StaticResource Teal}" Content="Personalizar"
+                        FontSize="13" Padding="10,4" MinHeight="30"/>
+                <TextBlock Text="Caracteres" FontWeight="SemiBold" FontSize="16"/>
+              </DockPanel>
+              <TextBlock x:Name="QuotaHint" Style="{StaticResource Hint}" Margin="0,0,0,10" Visibility="Collapsed"
+                         Text="Marque as classes permitidas e escolha quantos caracteres exigir de cada uma. Zero torna a classe opcional."/>
+              <UniformGrid Columns="2" Margin="0,0,-7,0">
+                <Border x:Name="ClassCard0" Background="#F2F7F8" Padding="10,8" CornerRadius="9" Margin="0,0,7,7">
+                  <DockPanel>
+                    <ComboBox x:Name="Minimum0" DockPanel.Dock="Right" Width="51" Visibility="Collapsed"
+                              AutomationProperties.Name="Mínimo de maiúsculas"/>
+                    <StackPanel>
+                      <TextBlock x:Name="ClassName0" Text="Maiúsculas" FontWeight="SemiBold" FontSize="14"/>
+                      <TextBlock x:Name="ClassHint0" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                      <CheckBox x:Name="Enabled0" Content="Maiúsculas" Visibility="Collapsed"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+                <Border x:Name="ClassCard1" Background="#F2F7F8" Padding="10,8" CornerRadius="9" Margin="0,0,7,7">
+                  <DockPanel>
+                    <ComboBox x:Name="Minimum1" DockPanel.Dock="Right" Width="51" Visibility="Collapsed"
+                              AutomationProperties.Name="Mínimo de minúsculas"/>
+                    <StackPanel>
+                      <TextBlock x:Name="ClassName1" Text="Minúsculas" FontWeight="SemiBold" FontSize="14"/>
+                      <TextBlock x:Name="ClassHint1" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                      <CheckBox x:Name="Enabled1" Content="Minúsculas" Visibility="Collapsed"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+                <Border x:Name="ClassCard2" Background="#F2F7F8" Padding="10,8" CornerRadius="9" Margin="0,0,7,7">
+                  <DockPanel>
+                    <ComboBox x:Name="Minimum2" DockPanel.Dock="Right" Width="51" Visibility="Collapsed"
+                              AutomationProperties.Name="Mínimo de números"/>
+                    <StackPanel>
+                      <TextBlock x:Name="ClassName2" Text="Números" FontWeight="SemiBold" FontSize="14"/>
+                      <TextBlock x:Name="ClassHint2" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                      <CheckBox x:Name="Enabled2" Content="Números" Visibility="Collapsed"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+                <Border x:Name="ClassCard3" Background="#F2F7F8" Padding="10,8" CornerRadius="9" Margin="0,0,7,7">
+                  <DockPanel>
+                    <ComboBox x:Name="Minimum3" DockPanel.Dock="Right" Width="51" Visibility="Collapsed"
+                              AutomationProperties.Name="Mínimo de símbolos"/>
+                    <StackPanel>
+                      <TextBlock x:Name="ClassName3" Text="Símbolos" FontWeight="SemiBold" FontSize="14"/>
+                      <TextBlock x:Name="ClassHint3" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                      <CheckBox x:Name="Enabled3" Content="Símbolos" Visibility="Collapsed"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </UniformGrid>
+              <TextBlock x:Name="SymbolsSummary" Margin="0,5,0,0" Style="{StaticResource Hint}"/>
+              <StackPanel x:Name="CustomOptions" Visibility="Collapsed" Margin="0,5,0,0">
+                <TextBlock Text="Símbolos aceitos pelo site" FontWeight="SemiBold"/>
+                <TextBox x:Name="Symbols" MaxLength="64" FontFamily="Consolas" FontSize="16" Margin="0,5,0,9"
+                         AutomationProperties.Name="Símbolos aceitos pelo site"/>
+                <TextBlock Text="Caracteres a excluir" FontWeight="SemiBold"/>
+                <TextBox x:Name="Exclude" MaxLength="128" FontFamily="Consolas" FontSize="16" Margin="0,5,0,7"
+                         AutomationProperties.Name="Caracteres a excluir"/>
+                <TextBlock Text="Informe caracteres isolados, sem separadores. As maiúsculas e as minúsculas contam separadamente."
+                           Style="{StaticResource Hint}" Margin="0,0,0,11"/>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="3*"/>
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="Mínimo de classes" TextWrapping="Wrap"/>
+                    <ComboBox x:Name="GroupCount" Margin="0,5,0,0" AutomationProperties.Name="Mínimo de classes distintas"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="Repetição seguida"/>
+                    <ComboBox x:Name="Repeat" Margin="0,5,0,0" AutomationProperties.Name="Repetição seguida"/>
+                  </StackPanel>
+                </Grid>
+                <CheckBox x:Name="FirstLetter" Content="Começar com uma letra" Margin="0,8,0,0"/>
+              </StackPanel>
+              <CheckBox x:Name="Avoid" Margin="0,5,0,0" ToolTip="Remove 0 O 1 I l i o | ! 5 S 2 Z 8 B">
+                <TextBlock Text="Evitar caracteres parecidos (O, 0, I, l…)" TextWrapping="Wrap"/>
+              </CheckBox>
+              <TextBlock x:Name="AutomaticHint" Style="{StaticResource Hint}" Margin="0,5,0,0"
+                         Text="Ao mudar uma regra, o app gera outra senha."/>
+            </StackPanel>
+          </Border>
+          <Expander x:Name="Rules" Header="Regras e fontes" Foreground="#1B4653" Margin="2,14,0,0">
+            <StackPanel Margin="0,8,0,0">
+              <TextBlock x:Name="RuleDetails" Style="{StaticResource Hint}"/>
+              <TextBlock x:Name="Links" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0"/>
+              <TextBlock Text="Só o serviço confirma a aceitação. Ele pode bloquear senhas comuns, vazadas ou usadas antes. Confira a regra exibida no cadastro."
+                         Style="{StaticResource Hint}" Margin="0,7,0,0"/>
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Grid>
+</Window>
